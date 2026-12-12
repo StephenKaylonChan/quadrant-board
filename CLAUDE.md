@@ -48,7 +48,7 @@ docker compose exec frontend npm run smoke:api # 基础接口冒烟检查
 - MUST 通过 `toDateStr` 手拼本地日期字符串；MUST NOT 用 `toISOString()` 生成业务日期。
 - MUST NOT 提交或打印 `.env`；AI 密钥只在项目根 `.env`，变更后用 `docker compose up -d` 重建。
 - MUST 新建 ORM `Task` 时显式传 `images=[]`，避免 async SQLAlchemy 序列化触发懒加载。
-- MUST 保持界面文案和代码注释为中文；对新概念的说明一次只引入一个。
+- MUST 保持界面文案和代码注释为中文。普通提问和讨论直接回答，不默认加教程；需要讲解时，一次只引入一个新概念。
 
 ## 交互约束
 
@@ -101,4 +101,5 @@ type: feat | fix | docs | refactor | perf | test | chore
 
 @docs/architecture/README.md
 @docs/roadmap/README.md
-@docs/roadmap/phase-3-规划与回顾能力.md
+
+接续时先检查 Git 状态，从路线图打开当前阶段，再核对关联 Spec（如有）。以仓库内可核实的进度为准；本地会话笔记只供同一检出参考。

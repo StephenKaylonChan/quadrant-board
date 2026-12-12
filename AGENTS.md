@@ -24,7 +24,11 @@
 - async SQLAlchemy 注意:关系用了 `lazy="selectin"`;新建对象时显式传 `images=[]` 避免序列化时触发异步懒加载报错。
 - 登录鉴权:用户名+密码(pbkdf2 哈希存 `AppCredential` 单行表)+ 无状态签名 cookie,集中在 `auth.py`/`routers/auth.py`。`APP_PASSWORD`+`SESSION_SECRET` 配齐才开(本机开发免登录),首次启动用 env 种子初始账号、之后以库为准。守卫 `require_auth` 整组挂在 `tasks/ai/maintenance`,`health`/`uploads`/`auth` 开放——新增受保护路由记得在 `main.py` 挂守卫。详见 `docs/DEPLOYMENT.md` §2。
 
+## 协作接续
+- 要接续工作，先看 Git 状态和 [接续](docs/roadmap/README.md)，再打开当前阶段条目；如有相关 Spec，一并核对。以仓库内可核实的进度为准，不依赖旧聊天或本地会话笔记。
+
 ## 约定
 - 界面文案、代码注释一律中文。
-- 用户是转行初学者:改动要附带讲解,新概念一次只引入一个,非显然的语法点一句。
-- 测试方式:`curl http://localhost:8000/api/health`;前端构建 `docker compose exec frontend npm run build`;基础接口冒烟 `docker compose exec frontend npm run smoke:api`;接口文档 http://localhost:8000/docs。
+- 普通提问和讨论直接回答，不默认加教程。交付改动时先说结果、验证和未完成项；需要讲解时一次只引入一个新概念。
+- 只改 Codex 协作入口时运行 `python3 scripts/test-codex-collaboration.py`，不必启动业务服务。
+- 业务测试方式:`curl http://localhost:8000/api/health`;前端构建 `docker compose exec frontend npm run build`;基础接口冒烟 `docker compose exec frontend npm run smoke:api`;接口文档 http://localhost:8000/docs。
