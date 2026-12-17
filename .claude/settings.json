@@ -70,27 +70,6 @@
         ]
       }
     ],
-    "PreCompact": [
-      {
-        "matcher": "auto",
-        "hooks": [
-          { "type": "command", "command": "bash .claude/hooks/pre-compact-save.sh" }
-        ]
-      },
-      {
-        "matcher": "manual",
-        "hooks": [
-          { "type": "command", "command": "bash .claude/hooks/pre-compact-save.sh" }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          { "type": "command", "command": "bash .claude/hooks/on-prompt-submit.sh" }
-        ]
-      }
-    ],
     "Stop": [
       {
         "hooks": [
